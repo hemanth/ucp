@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ucp.dev/schemas/service.json",
   "title": "UCP Service",
-  "description": "Service binding for a specific transport. Each transport binding is a separate entry in the service array.",
+  "description": "Service declaration with one transport binding. Each transport binding is a separate entry in the service array; `version` identifies the service, not the transport.",
 
   "$defs": {
     "base": {
@@ -16,6 +16,11 @@
               "type": "string",
               "enum": ["rest", "mcp", "a2a", "embedded"],
               "description": "Transport protocol for this service binding."
+            },
+            "schema": {
+              "type": "string",
+              "format": "uri",
+              "description": "URL to the machine-readable definition for this entity. For service bindings, this is a transport definition, not a JSON Schema: OpenAPI 3.x for `rest`, OpenRPC for `mcp` and `embedded`. For `rest` and `mcp`, its paths or methods resolve against `endpoint`. Required in platform profiles for `rest`, `mcp`, and `embedded`; `a2a` uses the Agent Card at `endpoint` instead. Optional in business profiles and responses."
             },
             "endpoint": {
               "type": "string",
